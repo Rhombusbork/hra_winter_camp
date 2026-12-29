@@ -26,7 +26,10 @@ function out_(o) {
 // 처음 한 번 편집기에서 실행해 권한을 승인한다
 function 처음설정() {
   sheet_();
-  sub_(DriveApp.getFolderById(FOLDER), "할 일");
+  const root = DriveApp.getFolderById(FOLDER);
+  // 파일은 이 코드가 올리므로 링크로는 보기만 하게 한다
+  root.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  sub_(root, "할 일");
 }
 
 function doGet() {
