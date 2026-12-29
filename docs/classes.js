@@ -1740,4 +1740,4 @@ const DUE = [
   "cls": "d4c"
  }
 ];
-const CHANGED = '12월 30일';
+const CHANGED = '12월 29일';
