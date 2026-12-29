@@ -1,0 +1,23 @@
+name: 조교단 시간표 가져오기
+on:
+  schedule: [{cron: '17 */2 * * *'}]
+  workflow_dispatch:
+permissions: {contents: write, pages: write}
+concurrency: sync
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: 가져와서 바뀌었으면 올리기
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          [ "$(TZ=Asia/Seoul date +%Y%m%d)" -gt 20270203 ] && { echo '캠프가 끝나 멈춤'; exit 0; }
+          python3 -I tools/sync.py
+          git diff --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qam '조교단 시간표 바뀐 내용 반영'
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
