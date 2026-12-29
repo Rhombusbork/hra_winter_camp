@@ -61,7 +61,8 @@ function show(name,move){
     if(t.cls){const b=el('button','todo-open','수업 보기');b.type='button';b.setAttribute('aria-label',t.what+' 수업 보기');b.onclick=()=>openClass(t.cls);r.append(b)}
     u.append(r)});
   count();mem.set('who',name);if(move)box.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})}
-function unlock({team,members}){MEMBERS=members;$('lock').hidden=true;$('names').hidden=false;$('teamTitle').textContent=`${team} 조원별 할 일`;$('hint').textContent='이름을 누르면 그 사람의 할 일이 나와요';
+function unlock({team,members,folder}){if(folder){$('fileList').src=`https://drive.google.com/embeddedfolderview?id=${folder}#list`;$('openFolder').href=`https://drive.google.com/drive/folders/${folder}`;$('files').hidden=false}
+MEMBERS=members;$('lock').hidden=true;$('names').hidden=false;$('teamTitle').textContent=`${team} 조원별 할 일`;$('hint').textContent='이름을 누르면 그 사람의 할 일이 나와요';
 MEMBERS.forEach(({name})=>{const b=el('button','',name);b.type='button';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','person');
   b.onclick=()=>show(b.getAttribute('aria-expanded')==='true'?null:name,true);$('names').append(b)});
 show(mem.get('who',null))}
