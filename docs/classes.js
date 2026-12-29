@@ -1,4 +1,4 @@
-const S =  [
+const S = [
  {
   "id": "d1a",
   "day": 1,
@@ -1740,4 +1740,4 @@ const DUE = [
   "cls": "d4c"
  }
 ];
-const CHANGED = '12월 29일';
+const CHANGED = '12월 30일';
