@@ -53,6 +53,8 @@
       <form class="lock" id="lock"><label for="pw">비밀번호</label><div><input id="pw" type="password" inputmode="numeric" autocomplete="off" required><button type="submit" id="pwGo">보기</button></div><p id="pwMsg" role="alert"></p></form>
       <div class="names" id="names" hidden></div>
       <div class="person" id="person" hidden></div>
+      <p class="sync" id="syncMsg" role="alert"></p>
+      <div class="tools" id="tools" hidden><button type="button" id="meet">회의 정리</button><button type="button" id="archive">아카이브</button></div>
     </section>
     <section class="team files" id="files" aria-labelledby="filesTitle" hidden>
       <h2 id="filesTitle">우리 조 파일</h2><p class="hint">파일을 누르면 열려요. 올리려면 구글 로그인이 필요해요</p>
@@ -67,6 +69,10 @@
   <dl class="meta"><div><dt>일시</dt><dd id="dWhen"></dd></div><div><dt>담당</dt><dd id="dWho"></dd></div><div><dt>시수</dt><dd id="dHrs"></dd></div></dl>
   <div class="sheet-body" id="dBody"></div>
 </article></dialog>
-<script src="classes.js"></script><script src="app.js"></script>
+<dialog id="box" aria-labelledby="bTitle"><article class="sheet box">
+  <div class="sheet-head"><h2 id="bTitle"></h2><button type="button" class="close" id="bClose" aria-label="닫기">✕</button></div>
+  <div class="sheet-body" id="bBody"></div><div class="box-foot" id="bFoot"></div>
+</article></dialog>
+<script src="classes.js"></script><script src="todo.js"></script><script src="app.js"></script>
 </body>
 </html>

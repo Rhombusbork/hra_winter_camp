@@ -46,27 +46,6 @@ $('dClose').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close(
 DUE.forEach(d=>{const l=el('li'),b=el(d.cls?'button':'div','',`<b>${d.date}</b><span>${d.what}</span>`);if(d.cls){b.type='button';b.onclick=()=>openClass(d.cls)}l.append(b);$('due').append(l)});
 $('changed').textContent=CHANGED;
 
-/* 조원별 할 일 */
-let MEMBERS=[];
-function show(name,move){
-  const m=MEMBERS.find(x=>x.name===name);[...$('names').children].forEach(b=>b.setAttribute('aria-expanded',!!m&&b.textContent===name));
-  const box=$('person');box.hidden=!m;if(!m)return;
-  const done=new Set(mem.get('done:'+name,[])),total=m.mine.length;
-  box.innerHTML=`<h3>${name}<small id="count"></small></h3><ul></ul>`;
-  const count=()=>$('count').textContent=`${total}개 중 ${done.size}개 끝냄`,u=box.querySelector('ul');
-  m.mine.forEach((t,i)=>{
-    const id='mine'+i,r=el('li',done.has(id)?'done':'');
-    r.innerHTML=`<label><input type="checkbox"${done.has(id)?' checked':''}><span class="d">${t.due}</span><span class="w">${t.what}${t.sub?`<small>${t.sub}</small>`:''}</span></label>`;
-    r.querySelector('input').onchange=e=>{e.target.checked?done.add(id):done.delete(id);r.classList.toggle('done',e.target.checked);mem.set('done:'+name,[...done]);count()};
-    if(t.cls){const b=el('button','todo-open','수업 보기');b.type='button';b.setAttribute('aria-label',t.what+' 수업 보기');b.onclick=()=>openClass(t.cls);r.append(b)}
-    u.append(r)});
-  count();mem.set('who',name);if(move)box.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})}
-function unlock({team,members,folder}){if(folder){$('fileList').src=`https://drive.google.com/embeddedfolderview?id=${folder}#list`;$('openFolder').href=`https://drive.google.com/drive/folders/${folder}`;$('files').hidden=false}
-MEMBERS=members;$('lock').hidden=true;$('names').hidden=false;$('teamTitle').textContent=`${team} 조원별 할 일`;$('hint').textContent='이름을 누르면 그 사람의 할 일이 나와요';
-MEMBERS.forEach(({name})=>{const b=el('button','',name);b.type='button';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','person');
-  b.onclick=()=>show(b.getAttribute('aria-expanded')==='true'?null:name,true);$('names').append(b)});
-show(mem.get('who',null))}
-
 /* 비밀번호로 풀기. 푼 열쇠를 이 기기에 남겨 다음에는 묻지 않는다 */
 const un64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)),to64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
 const encrypted=fetch('members.enc.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('load');return r.json()});encrypted.catch(()=>{});
