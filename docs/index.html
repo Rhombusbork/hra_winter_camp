@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>HRA 20기 겨울 캠프 우리 조</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Yellowtail&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="team.css">
+</head>
+<body data-view="grid">
+<div class="scenery" aria-hidden="true">
+  <svg viewBox="0 0 1600 460" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c6ea"/><stop offset="1" stop-color="#dfe5f7"/></linearGradient>
+      <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb0e0"/><stop offset="1" stop-color="#d6ddf5"/></linearGradient>
+    </defs>
+    <path d="M0 330 L140 250 L260 290 L420 190 L560 280 L700 320 L700 460 L0 460Z" fill="url(#m1)" opacity=".8"/>
+    <path d="M0 330 L140 250 L190 272 L150 290 L120 280 L90 300Z" fill="#fff" opacity=".9"/>
+    <path d="M300 250 L420 190 L520 255 L470 245 L430 270 L395 245 L350 262Z" fill="#fff" opacity=".9"/>
+    <path d="M900 400 L1180 280 L1330 330 L1480 270 L1600 330 L1600 460 L900 460Z" fill="url(#m2)" opacity=".7"/>
+    <path d="M0 400 Q200 370 420 395 T900 390 T1300 405 T1600 385 L1600 460 L0 460Z" fill="#f4f6ff"/>
+  </svg>
+</div>
+<svg class="flake" style="left:6%;top:70px;width:54px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M12 5l-2.5-2M12 5l2.5-2M12 19l-2.5 2M12 19l2.5 2M5.5 8.5H3M5.5 8.5L4 6.3M18.5 15.5H21M18.5 15.5L20 17.7M18.5 8.5H21M18.5 8.5L20 6.3M5.5 15.5H3M5.5 15.5L4 17.7"/></svg>
+<svg class="flake" style="left:21%;top:180px;width:34px;opacity:.6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17"/></svg>
+<svg class="flake" style="right:5%;top:230px;width:62px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M12 5l-2.5-2M12 5l2.5-2M12 19l-2.5 2M12 19l2.5 2"/></svg>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">HRA 20기 겨울 캠프</div>
+    <h1 id="title">2027 겨울 캠프 시간표</h1>
+    <div class="script" aria-hidden="true">Winter Camp</div>
+    <div class="date">2027. 1. 26 (화) ~ 2. 2 (화)<small>장소: 제주대학교 서귀포 연수원</small></div>
+    <div class="tagline" aria-hidden="true">변화하는 세상,<br>달라지는 나</div>
+  </header>
+  <nav class="pages" id="pages" aria-label="화면 전환"><a href="#time" data-p="time">시간표</a><a href="#todo" data-p="todo">조원별 할 일</a></nav>
+  <main>
+  <div id="pageTime">
+  <section class="due" aria-labelledby="dueTitle"><h2 id="dueTitle">날짜별 제출 일정</h2><ul><li><button type="button" data-cls="d4d"><b>1월 3일(일)</b><span>희망 진로·취업 분야 및 사전 질문</span></button></li><li><button type="button" data-cls="d3b"><b>1월 8일(금)</b><span>쇼호스트 팀 구성·팀명·판매 상품</span></button></li><li><button type="button" data-cls="d6d"><b>1월 8일(금)</b><span>도파민 영수증</span></button></li><li><div><b>1월 16일(토)</b><span>텍스트 제출</span></div></li><li><button type="button" data-cls="d4c"><b>1월 20일(수)</b><span>자기소개서 (교수님께 개별 제출)</span></button></li></ul></section>
+  <div class="legend" id="legend" role="group" aria-label="수업 구분"></div>
+  <div class="view-toggle" id="viewToggle" role="group" aria-label="시간표 보기"><button type="button" class="chip" data-v="grid">전체 표</button><button type="button" class="chip" data-v="list">하루씩</button></div>
+    <section class="board" aria-label="겨울 캠프 시간표">
+      <div class="grid" id="grid"></div>
+      <div class="list" id="list"><div class="daytabs" id="daytabs" role="tablist"></div><div class="dayitems" id="dayitems"></div></div>
+    </section>
+  <p class="src">수업을 누르면 과제와 준비물이 나와요. 시간표는 12월 29일 기준이고 바뀔 수 있어요. <a href="https://hra-winter-camp.hra20-team.workers.dev/" target="_blank" rel="noopener">조교단 시간표 사이트</a></p>
+  </div>
+  <div id="pageTodo" hidden>
+    <section class="team" aria-labelledby="teamTitle">
+      <h2 id="teamTitle">조원별 할 일</h2><p class="hint" id="hint">조 비밀번호를 넣으면 조원별 할 일이 나와요</p>
+      <form class="lock" id="lock"><label for="pw">비밀번호</label><div><input id="pw" type="password" inputmode="numeric" autocomplete="off" required><button type="submit" id="pwGo">보기</button></div><p id="pwMsg" role="alert"></p></form>
+      <div class="names" id="names" hidden></div>
+      <div class="person" id="person" hidden></div>
+    </section>
+  </div>
+  </main>
+</div>
+<dialog id="dlg" aria-labelledby="dTitle"><article class="sheet" id="sheet">
+  <div class="sheet-head"><span class="cat" id="dCat"></span><h2 id="dTitle"></h2><p class="topic" id="dTopic"></p><button type="button" class="close" id="dClose" aria-label="닫기">✕</button></div>
+  <dl class="meta"><div><dt>일시</dt><dd id="dWhen"></dd></div><div><dt>담당</dt><dd id="dWho"></dd></div><div><dt>시수</dt><dd id="dHrs"></dd></div></dl>
+  <div class="sheet-body" id="dBody"></div>
+</article></dialog>
+<script src="classes.js"></script><script src="app.js"></script>
+</body>
+</html>
