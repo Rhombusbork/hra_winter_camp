@@ -43,7 +43,6 @@ function openClass(id){const s=byId[id];if(!s)return;const[d,w]=DAYS[s.day-1];
   $('dWhen').textContent=`${d} (${w}) ${time(s)}`;$('dWho').textContent=s.cat==='op'?'운영':s.who;$('dHrs').textContent=`${s.e-s.s}시간`;
   $('dBody').innerHTML=(s.detail||[]).map(block).join('')||'<p class="empty">아직 안내된 내용이 없어요.</p>';dlg.showModal();$('dBody').scrollTop=0}
 $('dClose').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
-DUE.forEach(d=>{const l=el('li'),b=el(d.cls?'button':'div','',`<b>${d.date}</b><span>${d.what}</span>`);if(d.cls){b.type='button';b.onclick=()=>openClass(d.cls)}l.append(b);$('due').append(l)});
 $('changed').textContent=CHANGED;drawDue();
 
 /* 비밀번호로 풀기. 푼 열쇠를 이 기기에 남겨 다음에는 묻지 않는다 */
