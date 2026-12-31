@@ -117,7 +117,8 @@ function archive(){
     if(f?.hidden&&!EVENTS.some(x=>x.n>e.n&&x.type==='hide'&&x.file===e.file))l.append(button('되돌리기','todo-open',()=>again({type:'unhide',task:e.task,file:e.file},labelOf(e.task))));u.append(l)});
   if(EVENTS.length)body.append(d)}
 
-function unlock({team,members,folder,api,token}){
+function unlock({team,members,folder,api,token,plan}){
+  drawPlan(plan);
   MEMBERS=members;API=api||'';TOKEN=token||'';
   if(folder){$('openFolder').href=`https://drive.google.com/drive/folders/${folder}`;if(!API)$('fileList').src=`https://drive.google.com/embeddedfolderview?id=${folder}#list`}
   $('lock').hidden=true;$('names').hidden=false;$('teamTitle').textContent=`${team} 조원별 할 일`;$('hint').textContent='이름을 누르면 그 사람의 할 일이 나와요';

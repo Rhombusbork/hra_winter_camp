@@ -44,7 +44,7 @@ function openClass(id){const s=byId[id];if(!s)return;const[d,w]=DAYS[s.day-1];
   $('dBody').innerHTML=(s.detail||[]).map(block).join('')||'<p class="empty">아직 안내된 내용이 없어요.</p>';dlg.showModal();$('dBody').scrollTop=0}
 $('dClose').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 DUE.forEach(d=>{const l=el('li'),b=el(d.cls?'button':'div','',`<b>${d.date}</b><span>${d.what}</span>`);if(d.cls){b.type='button';b.onclick=()=>openClass(d.cls)}l.append(b);$('due').append(l)});
-$('changed').textContent=CHANGED;
+$('changed').textContent=CHANGED;drawDue();
 
 /* 비밀번호로 풀기. 푼 열쇠를 이 기기에 남겨 다음에는 묻지 않는다 */
 const un64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)),to64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
@@ -59,10 +59,10 @@ $('lock').onsubmit=async ev=>{ev.preventDefault();const msg=$('pwMsg'),go=$('pwG
   go.disabled=false};
 (async()=>{const k=mem.get('key',null);if(!k)return;try{const e=await encrypted;if(k.salt===e.salt)unlock(await decrypt(un64(k.raw),e))}catch(x){}})();
 
-/* 시간표와 할 일 전환. 주소 끝에 #todo 를 붙이면 할 일부터 열린다 */
+/* 시간표와 할 일 전환. 주소 끝에 #todo 나 #plan 을 붙이면 그 화면부터 열린다. 비밀번호 칸은 하나를 옮겨 쓴다 */
 const pages=[...$('pages').children];
-function page(){const p=location.hash==='#todo'?'todo':'time';
-  $('pageTime').hidden=p!=='time';$('pageTodo').hidden=p!=='todo';$('title').textContent=p==='time'?'2027 겨울 캠프 시간표':'2027 겨울 캠프 할 일';
+function page(){const p={'#todo':'todo','#plan':'plan'}[location.hash]||'time';
+  $('pageTime').hidden=p!=='time';$('pageTodo').hidden=p!=='todo';$('pagePlan').hidden=p!=='plan';if(p!=='time')$(p==='plan'?'lockPlan':'lockTodo').append($('lock'));$('title').textContent=`2027 겨울 캠프 ${{time:'시간표',todo:'할 일',plan:'과제 계획'}[p]}`;
   pages.forEach(a=>a.dataset.p===p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
 pages.forEach(a=>a.onclick=e=>{e.preventDefault();history.pushState(null,'',a.getAttribute('href'));page()});
 addEventListener('popstate',page);addEventListener('hashchange',page);page();
