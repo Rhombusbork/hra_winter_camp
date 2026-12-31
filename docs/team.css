@@ -72,7 +72,8 @@
 .due-list{max-width:900px;margin:12px auto 0}
 .due-list li{display:grid;grid-template-columns:112px 1fr 76px 82px;gap:4px 14px;align-items:center;min-height:48px;padding:8px 4px;border-bottom:1px solid #e3e7f5;font-size:15px;line-height:1.5;word-break:keep-all}
 .due-list li:last-child{border-bottom:0}.due-list em{text-align:right;font-style:normal;font-size:14px;font-weight:700}.due-list .past{color:#5f6b8e}.due-list .past em{font-weight:500}
-.due-list.weeks li{grid-template-columns:150px 1fr}
+.due-list.weeks li{grid-template-columns:150px 1fr}.weeks small{display:block;font-size:14px;color:var(--ink-soft)}
+.weeks-note{max-width:900px;margin:6px auto 0;font-size:14px;line-height:1.6;color:var(--ink-soft);word-break:keep-all}
 .weeks-title{max-width:900px;margin:30px auto 0;font-size:18px;font-weight:900}
 .task{max-width:900px;margin:0 auto;padding:18px 4px 8px;border-bottom:1px solid #cfd6ec}
 .task-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.task-head h3{font-size:18px;font-weight:900}.task-head span{font-size:14px;color:var(--ink-soft)}.task-head .todo-open{margin-left:auto}

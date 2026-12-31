@@ -9,7 +9,7 @@ function drawDue(){
     if(d.cls&&byId[d.cls])l.append(seeClass(d.cls));return l}))}
 function drawPlan(p){
   if(!p)return;$('planHint').textContent=p.note;const body=$('planBody');body.replaceChildren();
-  const rows=(title,list)=>{const u=el('ul','due-list weeks');u.append(...list.map(([k,v])=>{const l=el('li');l.append(text('b','',k),text('span','',v));return l}));body.append(text('h3','weeks-title',title),u)};
+  const rows=(title,list)=>{const u=el('ul','due-list weeks');u.append(...list.map(([k,v,w])=>{const l=el('li'),s=text('span','',v);if(w)s.append(text('small','',`기다리는 동안: ${w}`));l.append(text('b','',k),s);return l}));body.append(text('h3','weeks-title',title),u)};
   if(p.discuss){rows('함께 정할 것',p.discuss);body.append(text('h3','weeks-title','과제별 순서'))}
   for(const t of p.tasks){const a=el('article','task'),h=el('div','task-head'),o=el('ol','steps');
     h.append(text('h3','',t.name),text('span','',`${t.when} 발표`));if(t.cls&&byId[t.cls])h.append(seeClass(t.cls));
@@ -19,4 +19,4 @@ function drawPlan(p){
     if(t.link){const r=el('div'),dd=el('dd'),x=text('a','',t.link[0]);x.href=t.link[1];x.target='_blank';x.rel='noopener';dd.append(x);r.append(text('dt','','고칠 곳'),dd);dl.append(r)}
     if(t.how){const r=el('div'),dd=el('dd'),l=el('ol');l.append(...t.how.map(x=>text('li','',x)));dd.append(l);r.append(text('dt','','조사 방식'),dd);dl.append(r)}
     a.append(h,o,d);body.append(a)}
-  rows('날짜',p.weeks)}
+  rows('언제 무엇을 할까요',p.weeks);if(p.weeksNote)body.lastChild.before(text('p','weeks-note',p.weeksNote))}
