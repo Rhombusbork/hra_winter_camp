@@ -14,6 +14,7 @@ function drawPlan(p){
     o.append(...t.steps.map(s=>text('li','',s)));
     const d=el('details'),dl=el('dl');d.append(text('summary','','할 일 자세히'),dl);
     for(const[k,v]of[['조원에게 부탁',t.ask],['함께 정할 것',t.talk],['나가서 할 일',t.out],['정리하고 만들 일',t.make]])if(v){const r=el('div');r.append(text('dt','',k),text('dd','',v));dl.append(r)}
+    if(t.link){const r=el('div'),dd=el('dd'),x=text('a','',t.link[0]);x.href=t.link[1];x.target='_blank';x.rel='noopener';dd.append(x);r.append(text('dt','','고칠 곳'),dd);dl.append(r)}
     if(t.how){const r=el('div'),dd=el('dd'),l=el('ol');l.append(...t.how.map(x=>text('li','',x)));dd.append(l);r.append(text('dt','','조사 방식'),dd);dl.append(r)}
     a.append(h,o,d);body.append(a)}
   const u=el('ul','due-list weeks');u.append(...p.weeks.map(([k,v])=>{const l=el('li');l.append(text('b','',k),text('span','',v));return l}));
